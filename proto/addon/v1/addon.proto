@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package game.addon.v1;
+
+// Local module path follows the game-platform-poc repository name.
+option go_package = "game-platform-poc/protocol/gen/addonv1";
+
+// Core is the gRPC client; the addon is the gRPC server.
+service AddonRuntime {
+  rpc Describe(DescribeRequest) returns (DescribeResponse);
+  rpc ExecuteAction(ExecuteActionRequest) returns (ExecuteActionResponse);
+}
+
+message DescribeRequest {
+  string protocol_version = 1;
+}
+
+message DescribeResponse {
+  string addon_id = 1;
+  string addon_version = 2;
+  string protocol_version = 3;
+  repeated string action_ids = 4;
+}
+
+message StatValue {
+  string stat_id = 1;
+  int64 value = 2;  // Integer stats for PoC only.
+}
+
+message ActorSnapshot {
+  string actor_id = 1;
+  uint64 version = 2;
+  repeated StatValue stats = 3;
+}
+
+message ExecuteActionRequest {
+  string request_id = 1;
+  string action_id = 2;
+  string actor_id = 3;
+  bytes parameters_json = 4;
+  repeated ActorSnapshot actors = 5;
+  string game_definition_version = 6;
+  bytes rules_json = 7;
+}
+
+message AdjustStat {
+  string actor_id = 1;
+  string stat_id = 2;
+  sint64 delta = 3;  // Integer delta for PoC only.
+}
+
+message Mutation {
+  oneof operation {
+    AdjustStat adjust_stat = 1;
+  }
+}
+
+message EventIntent {
+  string type = 1;
+  bytes payload_json = 2;
+}
+
+message EffectPlan {
+  repeated Mutation mutations = 1;
+  repeated EventIntent events = 2;
+  string outcome = 3;
+}
+
+message ActionRejection {
+  string reason_code = 1;
+}
+
+message ExecuteActionResponse {
+  oneof result {
+    EffectPlan plan = 1;
+    ActionRejection rejected = 2;
+  }
+}
