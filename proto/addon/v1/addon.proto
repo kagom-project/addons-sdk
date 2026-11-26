@@ -20,6 +20,32 @@ message DescribeResponse {
   string addon_version = 2;
   string protocol_version = 3;
   repeated string action_ids = 4;
+  // Runtime protocol 2 requires typed registration; protocol 1 ignores these.
+  repeated ActionDefinition actions = 5;
+  repeated string requested_capabilities = 6;
+}
+
+message ActorBindingDefinition {
+  string name = 1;
+  enum From { FROM_UNSPECIFIED = 0; REQUEST_SOURCE = 1; INPUT_FIELD = 2; }
+  From from = 2;
+  string field = 3;
+}
+message StatSlotDefinition { string name = 1; string value_type = 2; }
+message StatScope { string actor_binding = 1; string stat_slot = 2; }
+message MutationScope { string operation = 1; string actor_binding = 2; string stat_slot = 3; }
+message ActionDefinition {
+  string action_id = 1;
+  repeated string allowed_triggers = 2;
+  bool collection_dependency = 3;
+  string config_id = 4;
+  string schema_profile = 5;
+  bytes input_schema_json = 6;
+  repeated ActorBindingDefinition actor_bindings = 7;
+  repeated StatSlotDefinition stat_slots = 8;
+  repeated StatScope read_scope = 9;
+  repeated MutationScope mutation_scope = 10;
+  repeated string required_capabilities = 11;
 }
 
 message StatValue {
@@ -41,6 +67,28 @@ message ExecuteActionRequest {
   repeated ActorSnapshot actors = 5;
   string game_definition_version = 6;
   bytes rules_json = 7;
+  string context_handle = 8;
+  repeated ResolvedActorBinding actor_bindings = 9;
+  repeated ResolvedStatBinding stat_bindings = 10;
+}
+
+message ResolvedActorBinding { string name = 1; string actor_id = 2; }
+message ResolvedStatBinding { string name = 1; string stat_id = 2; }
+
+// Core standard and future addon queries share a Query envelope. This is not a
+// separate ReadService; credentials are transport metadata, never parameters.
+service CoreQuery { rpc Query(QueryRequest) returns (QueryResponse); }
+message QueryRequest {
+  string context_handle = 1;
+  string query_id = 2;
+  bytes parameters_json = 3;
+}
+message ActorNotFound { string actor_id = 1; }
+message QueryResponse {
+  oneof result {
+    ActorSnapshot found = 1;
+    ActorNotFound not_found = 2;
+  }
 }
 
 message AdjustStat {

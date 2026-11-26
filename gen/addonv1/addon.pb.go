@@ -21,6 +21,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ActorBindingDefinition_From int32
+
+const (
+	ActorBindingDefinition_FROM_UNSPECIFIED ActorBindingDefinition_From = 0
+	ActorBindingDefinition_REQUEST_SOURCE   ActorBindingDefinition_From = 1
+	ActorBindingDefinition_INPUT_FIELD      ActorBindingDefinition_From = 2
+)
+
+// Enum value maps for ActorBindingDefinition_From.
+var (
+	ActorBindingDefinition_From_name = map[int32]string{
+		0: "FROM_UNSPECIFIED",
+		1: "REQUEST_SOURCE",
+		2: "INPUT_FIELD",
+	}
+	ActorBindingDefinition_From_value = map[string]int32{
+		"FROM_UNSPECIFIED": 0,
+		"REQUEST_SOURCE":   1,
+		"INPUT_FIELD":      2,
+	}
+)
+
+func (x ActorBindingDefinition_From) Enum() *ActorBindingDefinition_From {
+	p := new(ActorBindingDefinition_From)
+	*p = x
+	return p
+}
+
+func (x ActorBindingDefinition_From) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ActorBindingDefinition_From) Descriptor() protoreflect.EnumDescriptor {
+	return file_addon_v1_addon_proto_enumTypes[0].Descriptor()
+}
+
+func (ActorBindingDefinition_From) Type() protoreflect.EnumType {
+	return &file_addon_v1_addon_proto_enumTypes[0]
+}
+
+func (x ActorBindingDefinition_From) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ActorBindingDefinition_From.Descriptor instead.
+func (ActorBindingDefinition_From) EnumDescriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{2, 0}
+}
+
 type DescribeRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ProtocolVersion string                 `protobuf:"bytes,1,opt,name=protocol_version,json=protocolVersion,proto3" json:"protocol_version,omitempty"`
@@ -71,8 +120,11 @@ type DescribeResponse struct {
 	AddonVersion    string                 `protobuf:"bytes,2,opt,name=addon_version,json=addonVersion,proto3" json:"addon_version,omitempty"`
 	ProtocolVersion string                 `protobuf:"bytes,3,opt,name=protocol_version,json=protocolVersion,proto3" json:"protocol_version,omitempty"`
 	ActionIds       []string               `protobuf:"bytes,4,rep,name=action_ids,json=actionIds,proto3" json:"action_ids,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Runtime protocol 2 requires typed registration; protocol 1 ignores these.
+	Actions               []*ActionDefinition `protobuf:"bytes,5,rep,name=actions,proto3" json:"actions,omitempty"`
+	RequestedCapabilities []string            `protobuf:"bytes,6,rep,name=requested_capabilities,json=requestedCapabilities,proto3" json:"requested_capabilities,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *DescribeResponse) Reset() {
@@ -133,6 +185,368 @@ func (x *DescribeResponse) GetActionIds() []string {
 	return nil
 }
 
+func (x *DescribeResponse) GetActions() []*ActionDefinition {
+	if x != nil {
+		return x.Actions
+	}
+	return nil
+}
+
+func (x *DescribeResponse) GetRequestedCapabilities() []string {
+	if x != nil {
+		return x.RequestedCapabilities
+	}
+	return nil
+}
+
+type ActorBindingDefinition struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Name          string                      `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	From          ActorBindingDefinition_From `protobuf:"varint,2,opt,name=from,proto3,enum=game.addon.v1.ActorBindingDefinition_From" json:"from,omitempty"`
+	Field         string                      `protobuf:"bytes,3,opt,name=field,proto3" json:"field,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActorBindingDefinition) Reset() {
+	*x = ActorBindingDefinition{}
+	mi := &file_addon_v1_addon_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActorBindingDefinition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActorBindingDefinition) ProtoMessage() {}
+
+func (x *ActorBindingDefinition) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActorBindingDefinition.ProtoReflect.Descriptor instead.
+func (*ActorBindingDefinition) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ActorBindingDefinition) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ActorBindingDefinition) GetFrom() ActorBindingDefinition_From {
+	if x != nil {
+		return x.From
+	}
+	return ActorBindingDefinition_FROM_UNSPECIFIED
+}
+
+func (x *ActorBindingDefinition) GetField() string {
+	if x != nil {
+		return x.Field
+	}
+	return ""
+}
+
+type StatSlotDefinition struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	ValueType     string                 `protobuf:"bytes,2,opt,name=value_type,json=valueType,proto3" json:"value_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatSlotDefinition) Reset() {
+	*x = StatSlotDefinition{}
+	mi := &file_addon_v1_addon_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatSlotDefinition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatSlotDefinition) ProtoMessage() {}
+
+func (x *StatSlotDefinition) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatSlotDefinition.ProtoReflect.Descriptor instead.
+func (*StatSlotDefinition) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *StatSlotDefinition) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *StatSlotDefinition) GetValueType() string {
+	if x != nil {
+		return x.ValueType
+	}
+	return ""
+}
+
+type StatScope struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActorBinding  string                 `protobuf:"bytes,1,opt,name=actor_binding,json=actorBinding,proto3" json:"actor_binding,omitempty"`
+	StatSlot      string                 `protobuf:"bytes,2,opt,name=stat_slot,json=statSlot,proto3" json:"stat_slot,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatScope) Reset() {
+	*x = StatScope{}
+	mi := &file_addon_v1_addon_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatScope) ProtoMessage() {}
+
+func (x *StatScope) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatScope.ProtoReflect.Descriptor instead.
+func (*StatScope) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *StatScope) GetActorBinding() string {
+	if x != nil {
+		return x.ActorBinding
+	}
+	return ""
+}
+
+func (x *StatScope) GetStatSlot() string {
+	if x != nil {
+		return x.StatSlot
+	}
+	return ""
+}
+
+type MutationScope struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	ActorBinding  string                 `protobuf:"bytes,2,opt,name=actor_binding,json=actorBinding,proto3" json:"actor_binding,omitempty"`
+	StatSlot      string                 `protobuf:"bytes,3,opt,name=stat_slot,json=statSlot,proto3" json:"stat_slot,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MutationScope) Reset() {
+	*x = MutationScope{}
+	mi := &file_addon_v1_addon_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MutationScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MutationScope) ProtoMessage() {}
+
+func (x *MutationScope) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MutationScope.ProtoReflect.Descriptor instead.
+func (*MutationScope) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MutationScope) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *MutationScope) GetActorBinding() string {
+	if x != nil {
+		return x.ActorBinding
+	}
+	return ""
+}
+
+func (x *MutationScope) GetStatSlot() string {
+	if x != nil {
+		return x.StatSlot
+	}
+	return ""
+}
+
+type ActionDefinition struct {
+	state                protoimpl.MessageState    `protogen:"open.v1"`
+	ActionId             string                    `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	AllowedTriggers      []string                  `protobuf:"bytes,2,rep,name=allowed_triggers,json=allowedTriggers,proto3" json:"allowed_triggers,omitempty"`
+	CollectionDependency bool                      `protobuf:"varint,3,opt,name=collection_dependency,json=collectionDependency,proto3" json:"collection_dependency,omitempty"`
+	ConfigId             string                    `protobuf:"bytes,4,opt,name=config_id,json=configId,proto3" json:"config_id,omitempty"`
+	SchemaProfile        string                    `protobuf:"bytes,5,opt,name=schema_profile,json=schemaProfile,proto3" json:"schema_profile,omitempty"`
+	InputSchemaJson      []byte                    `protobuf:"bytes,6,opt,name=input_schema_json,json=inputSchemaJson,proto3" json:"input_schema_json,omitempty"`
+	ActorBindings        []*ActorBindingDefinition `protobuf:"bytes,7,rep,name=actor_bindings,json=actorBindings,proto3" json:"actor_bindings,omitempty"`
+	StatSlots            []*StatSlotDefinition     `protobuf:"bytes,8,rep,name=stat_slots,json=statSlots,proto3" json:"stat_slots,omitempty"`
+	ReadScope            []*StatScope              `protobuf:"bytes,9,rep,name=read_scope,json=readScope,proto3" json:"read_scope,omitempty"`
+	MutationScope        []*MutationScope          `protobuf:"bytes,10,rep,name=mutation_scope,json=mutationScope,proto3" json:"mutation_scope,omitempty"`
+	RequiredCapabilities []string                  `protobuf:"bytes,11,rep,name=required_capabilities,json=requiredCapabilities,proto3" json:"required_capabilities,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ActionDefinition) Reset() {
+	*x = ActionDefinition{}
+	mi := &file_addon_v1_addon_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActionDefinition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActionDefinition) ProtoMessage() {}
+
+func (x *ActionDefinition) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActionDefinition.ProtoReflect.Descriptor instead.
+func (*ActionDefinition) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ActionDefinition) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *ActionDefinition) GetAllowedTriggers() []string {
+	if x != nil {
+		return x.AllowedTriggers
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetCollectionDependency() bool {
+	if x != nil {
+		return x.CollectionDependency
+	}
+	return false
+}
+
+func (x *ActionDefinition) GetConfigId() string {
+	if x != nil {
+		return x.ConfigId
+	}
+	return ""
+}
+
+func (x *ActionDefinition) GetSchemaProfile() string {
+	if x != nil {
+		return x.SchemaProfile
+	}
+	return ""
+}
+
+func (x *ActionDefinition) GetInputSchemaJson() []byte {
+	if x != nil {
+		return x.InputSchemaJson
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetActorBindings() []*ActorBindingDefinition {
+	if x != nil {
+		return x.ActorBindings
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetStatSlots() []*StatSlotDefinition {
+	if x != nil {
+		return x.StatSlots
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetReadScope() []*StatScope {
+	if x != nil {
+		return x.ReadScope
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetMutationScope() []*MutationScope {
+	if x != nil {
+		return x.MutationScope
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetRequiredCapabilities() []string {
+	if x != nil {
+		return x.RequiredCapabilities
+	}
+	return nil
+}
+
 type StatValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StatId        string                 `protobuf:"bytes,1,opt,name=stat_id,json=statId,proto3" json:"stat_id,omitempty"`
@@ -143,7 +557,7 @@ type StatValue struct {
 
 func (x *StatValue) Reset() {
 	*x = StatValue{}
-	mi := &file_addon_v1_addon_proto_msgTypes[2]
+	mi := &file_addon_v1_addon_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -155,7 +569,7 @@ func (x *StatValue) String() string {
 func (*StatValue) ProtoMessage() {}
 
 func (x *StatValue) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[2]
+	mi := &file_addon_v1_addon_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -168,7 +582,7 @@ func (x *StatValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatValue.ProtoReflect.Descriptor instead.
 func (*StatValue) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{2}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StatValue) GetStatId() string {
@@ -196,7 +610,7 @@ type ActorSnapshot struct {
 
 func (x *ActorSnapshot) Reset() {
 	*x = ActorSnapshot{}
-	mi := &file_addon_v1_addon_proto_msgTypes[3]
+	mi := &file_addon_v1_addon_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -208,7 +622,7 @@ func (x *ActorSnapshot) String() string {
 func (*ActorSnapshot) ProtoMessage() {}
 
 func (x *ActorSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[3]
+	mi := &file_addon_v1_addon_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -221,7 +635,7 @@ func (x *ActorSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActorSnapshot.ProtoReflect.Descriptor instead.
 func (*ActorSnapshot) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{3}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ActorSnapshot) GetActorId() string {
@@ -246,21 +660,24 @@ func (x *ActorSnapshot) GetStats() []*StatValue {
 }
 
 type ExecuteActionRequest struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	RequestId             string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	ActionId              string                 `protobuf:"bytes,2,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
-	ActorId               string                 `protobuf:"bytes,3,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
-	ParametersJson        []byte                 `protobuf:"bytes,4,opt,name=parameters_json,json=parametersJson,proto3" json:"parameters_json,omitempty"`
-	Actors                []*ActorSnapshot       `protobuf:"bytes,5,rep,name=actors,proto3" json:"actors,omitempty"`
-	GameDefinitionVersion string                 `protobuf:"bytes,6,opt,name=game_definition_version,json=gameDefinitionVersion,proto3" json:"game_definition_version,omitempty"`
-	RulesJson             []byte                 `protobuf:"bytes,7,opt,name=rules_json,json=rulesJson,proto3" json:"rules_json,omitempty"`
+	state                 protoimpl.MessageState  `protogen:"open.v1"`
+	RequestId             string                  `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	ActionId              string                  `protobuf:"bytes,2,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	ActorId               string                  `protobuf:"bytes,3,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	ParametersJson        []byte                  `protobuf:"bytes,4,opt,name=parameters_json,json=parametersJson,proto3" json:"parameters_json,omitempty"`
+	Actors                []*ActorSnapshot        `protobuf:"bytes,5,rep,name=actors,proto3" json:"actors,omitempty"`
+	GameDefinitionVersion string                  `protobuf:"bytes,6,opt,name=game_definition_version,json=gameDefinitionVersion,proto3" json:"game_definition_version,omitempty"`
+	RulesJson             []byte                  `protobuf:"bytes,7,opt,name=rules_json,json=rulesJson,proto3" json:"rules_json,omitempty"`
+	ContextHandle         string                  `protobuf:"bytes,8,opt,name=context_handle,json=contextHandle,proto3" json:"context_handle,omitempty"`
+	ActorBindings         []*ResolvedActorBinding `protobuf:"bytes,9,rep,name=actor_bindings,json=actorBindings,proto3" json:"actor_bindings,omitempty"`
+	StatBindings          []*ResolvedStatBinding  `protobuf:"bytes,10,rep,name=stat_bindings,json=statBindings,proto3" json:"stat_bindings,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
 
 func (x *ExecuteActionRequest) Reset() {
 	*x = ExecuteActionRequest{}
-	mi := &file_addon_v1_addon_proto_msgTypes[4]
+	mi := &file_addon_v1_addon_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -272,7 +689,7 @@ func (x *ExecuteActionRequest) String() string {
 func (*ExecuteActionRequest) ProtoMessage() {}
 
 func (x *ExecuteActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[4]
+	mi := &file_addon_v1_addon_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -285,7 +702,7 @@ func (x *ExecuteActionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteActionRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteActionRequest) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{4}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ExecuteActionRequest) GetRequestId() string {
@@ -337,6 +754,317 @@ func (x *ExecuteActionRequest) GetRulesJson() []byte {
 	return nil
 }
 
+func (x *ExecuteActionRequest) GetContextHandle() string {
+	if x != nil {
+		return x.ContextHandle
+	}
+	return ""
+}
+
+func (x *ExecuteActionRequest) GetActorBindings() []*ResolvedActorBinding {
+	if x != nil {
+		return x.ActorBindings
+	}
+	return nil
+}
+
+func (x *ExecuteActionRequest) GetStatBindings() []*ResolvedStatBinding {
+	if x != nil {
+		return x.StatBindings
+	}
+	return nil
+}
+
+type ResolvedActorBinding struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	ActorId       string                 `protobuf:"bytes,2,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolvedActorBinding) Reset() {
+	*x = ResolvedActorBinding{}
+	mi := &file_addon_v1_addon_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolvedActorBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolvedActorBinding) ProtoMessage() {}
+
+func (x *ResolvedActorBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolvedActorBinding.ProtoReflect.Descriptor instead.
+func (*ResolvedActorBinding) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ResolvedActorBinding) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ResolvedActorBinding) GetActorId() string {
+	if x != nil {
+		return x.ActorId
+	}
+	return ""
+}
+
+type ResolvedStatBinding struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	StatId        string                 `protobuf:"bytes,2,opt,name=stat_id,json=statId,proto3" json:"stat_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolvedStatBinding) Reset() {
+	*x = ResolvedStatBinding{}
+	mi := &file_addon_v1_addon_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolvedStatBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolvedStatBinding) ProtoMessage() {}
+
+func (x *ResolvedStatBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolvedStatBinding.ProtoReflect.Descriptor instead.
+func (*ResolvedStatBinding) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ResolvedStatBinding) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ResolvedStatBinding) GetStatId() string {
+	if x != nil {
+		return x.StatId
+	}
+	return ""
+}
+
+type QueryRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ContextHandle  string                 `protobuf:"bytes,1,opt,name=context_handle,json=contextHandle,proto3" json:"context_handle,omitempty"`
+	QueryId        string                 `protobuf:"bytes,2,opt,name=query_id,json=queryId,proto3" json:"query_id,omitempty"`
+	ParametersJson []byte                 `protobuf:"bytes,3,opt,name=parameters_json,json=parametersJson,proto3" json:"parameters_json,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *QueryRequest) Reset() {
+	*x = QueryRequest{}
+	mi := &file_addon_v1_addon_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRequest) ProtoMessage() {}
+
+func (x *QueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRequest.ProtoReflect.Descriptor instead.
+func (*QueryRequest) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *QueryRequest) GetContextHandle() string {
+	if x != nil {
+		return x.ContextHandle
+	}
+	return ""
+}
+
+func (x *QueryRequest) GetQueryId() string {
+	if x != nil {
+		return x.QueryId
+	}
+	return ""
+}
+
+func (x *QueryRequest) GetParametersJson() []byte {
+	if x != nil {
+		return x.ParametersJson
+	}
+	return nil
+}
+
+type ActorNotFound struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActorId       string                 `protobuf:"bytes,1,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActorNotFound) Reset() {
+	*x = ActorNotFound{}
+	mi := &file_addon_v1_addon_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActorNotFound) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActorNotFound) ProtoMessage() {}
+
+func (x *ActorNotFound) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActorNotFound.ProtoReflect.Descriptor instead.
+func (*ActorNotFound) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ActorNotFound) GetActorId() string {
+	if x != nil {
+		return x.ActorId
+	}
+	return ""
+}
+
+type QueryResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Result:
+	//
+	//	*QueryResponse_Found
+	//	*QueryResponse_NotFound
+	Result        isQueryResponse_Result `protobuf_oneof:"result"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryResponse) Reset() {
+	*x = QueryResponse{}
+	mi := &file_addon_v1_addon_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryResponse) ProtoMessage() {}
+
+func (x *QueryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryResponse.ProtoReflect.Descriptor instead.
+func (*QueryResponse) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *QueryResponse) GetResult() isQueryResponse_Result {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *QueryResponse) GetFound() *ActorSnapshot {
+	if x != nil {
+		if x, ok := x.Result.(*QueryResponse_Found); ok {
+			return x.Found
+		}
+	}
+	return nil
+}
+
+func (x *QueryResponse) GetNotFound() *ActorNotFound {
+	if x != nil {
+		if x, ok := x.Result.(*QueryResponse_NotFound); ok {
+			return x.NotFound
+		}
+	}
+	return nil
+}
+
+type isQueryResponse_Result interface {
+	isQueryResponse_Result()
+}
+
+type QueryResponse_Found struct {
+	Found *ActorSnapshot `protobuf:"bytes,1,opt,name=found,proto3,oneof"`
+}
+
+type QueryResponse_NotFound struct {
+	NotFound *ActorNotFound `protobuf:"bytes,2,opt,name=not_found,json=notFound,proto3,oneof"`
+}
+
+func (*QueryResponse_Found) isQueryResponse_Result() {}
+
+func (*QueryResponse_NotFound) isQueryResponse_Result() {}
+
 type AdjustStat struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ActorId       string                 `protobuf:"bytes,1,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
@@ -348,7 +1076,7 @@ type AdjustStat struct {
 
 func (x *AdjustStat) Reset() {
 	*x = AdjustStat{}
-	mi := &file_addon_v1_addon_proto_msgTypes[5]
+	mi := &file_addon_v1_addon_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -360,7 +1088,7 @@ func (x *AdjustStat) String() string {
 func (*AdjustStat) ProtoMessage() {}
 
 func (x *AdjustStat) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[5]
+	mi := &file_addon_v1_addon_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -373,7 +1101,7 @@ func (x *AdjustStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustStat.ProtoReflect.Descriptor instead.
 func (*AdjustStat) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{5}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AdjustStat) GetActorId() string {
@@ -409,7 +1137,7 @@ type Mutation struct {
 
 func (x *Mutation) Reset() {
 	*x = Mutation{}
-	mi := &file_addon_v1_addon_proto_msgTypes[6]
+	mi := &file_addon_v1_addon_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -421,7 +1149,7 @@ func (x *Mutation) String() string {
 func (*Mutation) ProtoMessage() {}
 
 func (x *Mutation) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[6]
+	mi := &file_addon_v1_addon_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -434,7 +1162,7 @@ func (x *Mutation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Mutation.ProtoReflect.Descriptor instead.
 func (*Mutation) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{6}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Mutation) GetOperation() isMutation_Operation {
@@ -473,7 +1201,7 @@ type EventIntent struct {
 
 func (x *EventIntent) Reset() {
 	*x = EventIntent{}
-	mi := &file_addon_v1_addon_proto_msgTypes[7]
+	mi := &file_addon_v1_addon_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -485,7 +1213,7 @@ func (x *EventIntent) String() string {
 func (*EventIntent) ProtoMessage() {}
 
 func (x *EventIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[7]
+	mi := &file_addon_v1_addon_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -498,7 +1226,7 @@ func (x *EventIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventIntent.ProtoReflect.Descriptor instead.
 func (*EventIntent) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{7}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *EventIntent) GetType() string {
@@ -526,7 +1254,7 @@ type EffectPlan struct {
 
 func (x *EffectPlan) Reset() {
 	*x = EffectPlan{}
-	mi := &file_addon_v1_addon_proto_msgTypes[8]
+	mi := &file_addon_v1_addon_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -538,7 +1266,7 @@ func (x *EffectPlan) String() string {
 func (*EffectPlan) ProtoMessage() {}
 
 func (x *EffectPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[8]
+	mi := &file_addon_v1_addon_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -551,7 +1279,7 @@ func (x *EffectPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectPlan.ProtoReflect.Descriptor instead.
 func (*EffectPlan) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{8}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *EffectPlan) GetMutations() []*Mutation {
@@ -584,7 +1312,7 @@ type ActionRejection struct {
 
 func (x *ActionRejection) Reset() {
 	*x = ActionRejection{}
-	mi := &file_addon_v1_addon_proto_msgTypes[9]
+	mi := &file_addon_v1_addon_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -596,7 +1324,7 @@ func (x *ActionRejection) String() string {
 func (*ActionRejection) ProtoMessage() {}
 
 func (x *ActionRejection) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[9]
+	mi := &file_addon_v1_addon_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -609,7 +1337,7 @@ func (x *ActionRejection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionRejection.ProtoReflect.Descriptor instead.
 func (*ActionRejection) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{9}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ActionRejection) GetReasonCode() string {
@@ -632,7 +1360,7 @@ type ExecuteActionResponse struct {
 
 func (x *ExecuteActionResponse) Reset() {
 	*x = ExecuteActionResponse{}
-	mi := &file_addon_v1_addon_proto_msgTypes[10]
+	mi := &file_addon_v1_addon_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -644,7 +1372,7 @@ func (x *ExecuteActionResponse) String() string {
 func (*ExecuteActionResponse) ProtoMessage() {}
 
 func (x *ExecuteActionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[10]
+	mi := &file_addon_v1_addon_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -657,7 +1385,7 @@ func (x *ExecuteActionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteActionResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteActionResponse) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{10}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ExecuteActionResponse) GetResult() isExecuteActionResponse_Result {
@@ -707,20 +1435,56 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\n" +
 	"\x14addon/v1/addon.proto\x12\rgame.addon.v1\"<\n" +
 	"\x0fDescribeRequest\x12)\n" +
-	"\x10protocol_version\x18\x01 \x01(\tR\x0fprotocolVersion\"\x9c\x01\n" +
+	"\x10protocol_version\x18\x01 \x01(\tR\x0fprotocolVersion\"\x8e\x02\n" +
 	"\x10DescribeResponse\x12\x19\n" +
 	"\baddon_id\x18\x01 \x01(\tR\aaddonId\x12#\n" +
 	"\raddon_version\x18\x02 \x01(\tR\faddonVersion\x12)\n" +
 	"\x10protocol_version\x18\x03 \x01(\tR\x0fprotocolVersion\x12\x1d\n" +
 	"\n" +
-	"action_ids\x18\x04 \x03(\tR\tactionIds\":\n" +
+	"action_ids\x18\x04 \x03(\tR\tactionIds\x129\n" +
+	"\aactions\x18\x05 \x03(\v2\x1f.game.addon.v1.ActionDefinitionR\aactions\x125\n" +
+	"\x16requested_capabilities\x18\x06 \x03(\tR\x15requestedCapabilities\"\xc5\x01\n" +
+	"\x16ActorBindingDefinition\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12>\n" +
+	"\x04from\x18\x02 \x01(\x0e2*.game.addon.v1.ActorBindingDefinition.FromR\x04from\x12\x14\n" +
+	"\x05field\x18\x03 \x01(\tR\x05field\"A\n" +
+	"\x04From\x12\x14\n" +
+	"\x10FROM_UNSPECIFIED\x10\x00\x12\x12\n" +
+	"\x0eREQUEST_SOURCE\x10\x01\x12\x0f\n" +
+	"\vINPUT_FIELD\x10\x02\"G\n" +
+	"\x12StatSlotDefinition\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1d\n" +
+	"\n" +
+	"value_type\x18\x02 \x01(\tR\tvalueType\"M\n" +
+	"\tStatScope\x12#\n" +
+	"\ractor_binding\x18\x01 \x01(\tR\factorBinding\x12\x1b\n" +
+	"\tstat_slot\x18\x02 \x01(\tR\bstatSlot\"o\n" +
+	"\rMutationScope\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12#\n" +
+	"\ractor_binding\x18\x02 \x01(\tR\factorBinding\x12\x1b\n" +
+	"\tstat_slot\x18\x03 \x01(\tR\bstatSlot\"\xc2\x04\n" +
+	"\x10ActionDefinition\x12\x1b\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12)\n" +
+	"\x10allowed_triggers\x18\x02 \x03(\tR\x0fallowedTriggers\x123\n" +
+	"\x15collection_dependency\x18\x03 \x01(\bR\x14collectionDependency\x12\x1b\n" +
+	"\tconfig_id\x18\x04 \x01(\tR\bconfigId\x12%\n" +
+	"\x0eschema_profile\x18\x05 \x01(\tR\rschemaProfile\x12*\n" +
+	"\x11input_schema_json\x18\x06 \x01(\fR\x0finputSchemaJson\x12L\n" +
+	"\x0eactor_bindings\x18\a \x03(\v2%.game.addon.v1.ActorBindingDefinitionR\ractorBindings\x12@\n" +
+	"\n" +
+	"stat_slots\x18\b \x03(\v2!.game.addon.v1.StatSlotDefinitionR\tstatSlots\x127\n" +
+	"\n" +
+	"read_scope\x18\t \x03(\v2\x18.game.addon.v1.StatScopeR\treadScope\x12C\n" +
+	"\x0emutation_scope\x18\n" +
+	" \x03(\v2\x1c.game.addon.v1.MutationScopeR\rmutationScope\x123\n" +
+	"\x15required_capabilities\x18\v \x03(\tR\x14requiredCapabilities\":\n" +
 	"\tStatValue\x12\x17\n" +
 	"\astat_id\x18\x01 \x01(\tR\x06statId\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value\"t\n" +
 	"\rActorSnapshot\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\x04R\aversion\x12.\n" +
-	"\x05stats\x18\x03 \x03(\v2\x18.game.addon.v1.StatValueR\x05stats\"\xa3\x02\n" +
+	"\x05stats\x18\x03 \x03(\v2\x18.game.addon.v1.StatValueR\x05stats\"\xdf\x03\n" +
 	"\x14ExecuteActionRequest\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tR\trequestId\x12\x1b\n" +
@@ -730,7 +1494,27 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\x06actors\x18\x05 \x03(\v2\x1c.game.addon.v1.ActorSnapshotR\x06actors\x126\n" +
 	"\x17game_definition_version\x18\x06 \x01(\tR\x15gameDefinitionVersion\x12\x1d\n" +
 	"\n" +
-	"rules_json\x18\a \x01(\fR\trulesJson\"V\n" +
+	"rules_json\x18\a \x01(\fR\trulesJson\x12%\n" +
+	"\x0econtext_handle\x18\b \x01(\tR\rcontextHandle\x12J\n" +
+	"\x0eactor_bindings\x18\t \x03(\v2#.game.addon.v1.ResolvedActorBindingR\ractorBindings\x12G\n" +
+	"\rstat_bindings\x18\n" +
+	" \x03(\v2\".game.addon.v1.ResolvedStatBindingR\fstatBindings\"E\n" +
+	"\x14ResolvedActorBinding\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x19\n" +
+	"\bactor_id\x18\x02 \x01(\tR\aactorId\"B\n" +
+	"\x13ResolvedStatBinding\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x17\n" +
+	"\astat_id\x18\x02 \x01(\tR\x06statId\"y\n" +
+	"\fQueryRequest\x12%\n" +
+	"\x0econtext_handle\x18\x01 \x01(\tR\rcontextHandle\x12\x19\n" +
+	"\bquery_id\x18\x02 \x01(\tR\aqueryId\x12'\n" +
+	"\x0fparameters_json\x18\x03 \x01(\fR\x0eparametersJson\"*\n" +
+	"\rActorNotFound\x12\x19\n" +
+	"\bactor_id\x18\x01 \x01(\tR\aactorId\"\x8c\x01\n" +
+	"\rQueryResponse\x124\n" +
+	"\x05found\x18\x01 \x01(\v2\x1c.game.addon.v1.ActorSnapshotH\x00R\x05found\x12;\n" +
+	"\tnot_found\x18\x02 \x01(\v2\x1c.game.addon.v1.ActorNotFoundH\x00R\bnotFoundB\b\n" +
+	"\x06result\"V\n" +
 	"\n" +
 	"AdjustStat\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12\x17\n" +
@@ -757,7 +1541,9 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\x06result2\xb7\x01\n" +
 	"\fAddonRuntime\x12K\n" +
 	"\bDescribe\x12\x1e.game.addon.v1.DescribeRequest\x1a\x1f.game.addon.v1.DescribeResponse\x12Z\n" +
-	"\rExecuteAction\x12#.game.addon.v1.ExecuteActionRequest\x1a$.game.addon.v1.ExecuteActionResponseB(Z&game-platform-poc/protocol/gen/addonv1b\x06proto3"
+	"\rExecuteAction\x12#.game.addon.v1.ExecuteActionRequest\x1a$.game.addon.v1.ExecuteActionResponse2O\n" +
+	"\tCoreQuery\x12B\n" +
+	"\x05Query\x12\x1b.game.addon.v1.QueryRequest\x1a\x1c.game.addon.v1.QueryResponseB(Z&game-platform-poc/protocol/gen/addonv1b\x06proto3"
 
 var (
 	file_addon_v1_addon_proto_rawDescOnce sync.Once
@@ -771,37 +1557,61 @@ func file_addon_v1_addon_proto_rawDescGZIP() []byte {
 	return file_addon_v1_addon_proto_rawDescData
 }
 
-var file_addon_v1_addon_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_addon_v1_addon_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_addon_v1_addon_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_addon_v1_addon_proto_goTypes = []any{
-	(*DescribeRequest)(nil),       // 0: game.addon.v1.DescribeRequest
-	(*DescribeResponse)(nil),      // 1: game.addon.v1.DescribeResponse
-	(*StatValue)(nil),             // 2: game.addon.v1.StatValue
-	(*ActorSnapshot)(nil),         // 3: game.addon.v1.ActorSnapshot
-	(*ExecuteActionRequest)(nil),  // 4: game.addon.v1.ExecuteActionRequest
-	(*AdjustStat)(nil),            // 5: game.addon.v1.AdjustStat
-	(*Mutation)(nil),              // 6: game.addon.v1.Mutation
-	(*EventIntent)(nil),           // 7: game.addon.v1.EventIntent
-	(*EffectPlan)(nil),            // 8: game.addon.v1.EffectPlan
-	(*ActionRejection)(nil),       // 9: game.addon.v1.ActionRejection
-	(*ExecuteActionResponse)(nil), // 10: game.addon.v1.ExecuteActionResponse
+	(ActorBindingDefinition_From)(0), // 0: game.addon.v1.ActorBindingDefinition.From
+	(*DescribeRequest)(nil),          // 1: game.addon.v1.DescribeRequest
+	(*DescribeResponse)(nil),         // 2: game.addon.v1.DescribeResponse
+	(*ActorBindingDefinition)(nil),   // 3: game.addon.v1.ActorBindingDefinition
+	(*StatSlotDefinition)(nil),       // 4: game.addon.v1.StatSlotDefinition
+	(*StatScope)(nil),                // 5: game.addon.v1.StatScope
+	(*MutationScope)(nil),            // 6: game.addon.v1.MutationScope
+	(*ActionDefinition)(nil),         // 7: game.addon.v1.ActionDefinition
+	(*StatValue)(nil),                // 8: game.addon.v1.StatValue
+	(*ActorSnapshot)(nil),            // 9: game.addon.v1.ActorSnapshot
+	(*ExecuteActionRequest)(nil),     // 10: game.addon.v1.ExecuteActionRequest
+	(*ResolvedActorBinding)(nil),     // 11: game.addon.v1.ResolvedActorBinding
+	(*ResolvedStatBinding)(nil),      // 12: game.addon.v1.ResolvedStatBinding
+	(*QueryRequest)(nil),             // 13: game.addon.v1.QueryRequest
+	(*ActorNotFound)(nil),            // 14: game.addon.v1.ActorNotFound
+	(*QueryResponse)(nil),            // 15: game.addon.v1.QueryResponse
+	(*AdjustStat)(nil),               // 16: game.addon.v1.AdjustStat
+	(*Mutation)(nil),                 // 17: game.addon.v1.Mutation
+	(*EventIntent)(nil),              // 18: game.addon.v1.EventIntent
+	(*EffectPlan)(nil),               // 19: game.addon.v1.EffectPlan
+	(*ActionRejection)(nil),          // 20: game.addon.v1.ActionRejection
+	(*ExecuteActionResponse)(nil),    // 21: game.addon.v1.ExecuteActionResponse
 }
 var file_addon_v1_addon_proto_depIdxs = []int32{
-	2,  // 0: game.addon.v1.ActorSnapshot.stats:type_name -> game.addon.v1.StatValue
-	3,  // 1: game.addon.v1.ExecuteActionRequest.actors:type_name -> game.addon.v1.ActorSnapshot
-	5,  // 2: game.addon.v1.Mutation.adjust_stat:type_name -> game.addon.v1.AdjustStat
-	6,  // 3: game.addon.v1.EffectPlan.mutations:type_name -> game.addon.v1.Mutation
-	7,  // 4: game.addon.v1.EffectPlan.events:type_name -> game.addon.v1.EventIntent
-	8,  // 5: game.addon.v1.ExecuteActionResponse.plan:type_name -> game.addon.v1.EffectPlan
-	9,  // 6: game.addon.v1.ExecuteActionResponse.rejected:type_name -> game.addon.v1.ActionRejection
-	0,  // 7: game.addon.v1.AddonRuntime.Describe:input_type -> game.addon.v1.DescribeRequest
-	4,  // 8: game.addon.v1.AddonRuntime.ExecuteAction:input_type -> game.addon.v1.ExecuteActionRequest
-	1,  // 9: game.addon.v1.AddonRuntime.Describe:output_type -> game.addon.v1.DescribeResponse
-	10, // 10: game.addon.v1.AddonRuntime.ExecuteAction:output_type -> game.addon.v1.ExecuteActionResponse
-	9,  // [9:11] is the sub-list for method output_type
-	7,  // [7:9] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	7,  // 0: game.addon.v1.DescribeResponse.actions:type_name -> game.addon.v1.ActionDefinition
+	0,  // 1: game.addon.v1.ActorBindingDefinition.from:type_name -> game.addon.v1.ActorBindingDefinition.From
+	3,  // 2: game.addon.v1.ActionDefinition.actor_bindings:type_name -> game.addon.v1.ActorBindingDefinition
+	4,  // 3: game.addon.v1.ActionDefinition.stat_slots:type_name -> game.addon.v1.StatSlotDefinition
+	5,  // 4: game.addon.v1.ActionDefinition.read_scope:type_name -> game.addon.v1.StatScope
+	6,  // 5: game.addon.v1.ActionDefinition.mutation_scope:type_name -> game.addon.v1.MutationScope
+	8,  // 6: game.addon.v1.ActorSnapshot.stats:type_name -> game.addon.v1.StatValue
+	9,  // 7: game.addon.v1.ExecuteActionRequest.actors:type_name -> game.addon.v1.ActorSnapshot
+	11, // 8: game.addon.v1.ExecuteActionRequest.actor_bindings:type_name -> game.addon.v1.ResolvedActorBinding
+	12, // 9: game.addon.v1.ExecuteActionRequest.stat_bindings:type_name -> game.addon.v1.ResolvedStatBinding
+	9,  // 10: game.addon.v1.QueryResponse.found:type_name -> game.addon.v1.ActorSnapshot
+	14, // 11: game.addon.v1.QueryResponse.not_found:type_name -> game.addon.v1.ActorNotFound
+	16, // 12: game.addon.v1.Mutation.adjust_stat:type_name -> game.addon.v1.AdjustStat
+	17, // 13: game.addon.v1.EffectPlan.mutations:type_name -> game.addon.v1.Mutation
+	18, // 14: game.addon.v1.EffectPlan.events:type_name -> game.addon.v1.EventIntent
+	19, // 15: game.addon.v1.ExecuteActionResponse.plan:type_name -> game.addon.v1.EffectPlan
+	20, // 16: game.addon.v1.ExecuteActionResponse.rejected:type_name -> game.addon.v1.ActionRejection
+	1,  // 17: game.addon.v1.AddonRuntime.Describe:input_type -> game.addon.v1.DescribeRequest
+	10, // 18: game.addon.v1.AddonRuntime.ExecuteAction:input_type -> game.addon.v1.ExecuteActionRequest
+	13, // 19: game.addon.v1.CoreQuery.Query:input_type -> game.addon.v1.QueryRequest
+	2,  // 20: game.addon.v1.AddonRuntime.Describe:output_type -> game.addon.v1.DescribeResponse
+	21, // 21: game.addon.v1.AddonRuntime.ExecuteAction:output_type -> game.addon.v1.ExecuteActionResponse
+	15, // 22: game.addon.v1.CoreQuery.Query:output_type -> game.addon.v1.QueryResponse
+	20, // [20:23] is the sub-list for method output_type
+	17, // [17:20] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_addon_v1_addon_proto_init() }
@@ -809,10 +1619,14 @@ func file_addon_v1_addon_proto_init() {
 	if File_addon_v1_addon_proto != nil {
 		return
 	}
-	file_addon_v1_addon_proto_msgTypes[6].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[14].OneofWrappers = []any{
+		(*QueryResponse_Found)(nil),
+		(*QueryResponse_NotFound)(nil),
+	}
+	file_addon_v1_addon_proto_msgTypes[16].OneofWrappers = []any{
 		(*Mutation_AdjustStat)(nil),
 	}
-	file_addon_v1_addon_proto_msgTypes[10].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[20].OneofWrappers = []any{
 		(*ExecuteActionResponse_Plan)(nil),
 		(*ExecuteActionResponse_Rejected)(nil),
 	}
@@ -821,13 +1635,14 @@ func file_addon_v1_addon_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_addon_v1_addon_proto_rawDesc), len(file_addon_v1_addon_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   11,
+			NumEnums:      1,
+			NumMessages:   21,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_addon_v1_addon_proto_goTypes,
 		DependencyIndexes: file_addon_v1_addon_proto_depIdxs,
+		EnumInfos:         file_addon_v1_addon_proto_enumTypes,
 		MessageInfos:      file_addon_v1_addon_proto_msgTypes,
 	}.Build()
 	File_addon_v1_addon_proto = out.File
