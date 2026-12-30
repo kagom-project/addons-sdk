@@ -3,7 +3,7 @@ syntax = "proto3";
 package game.addon.v1;
 
 // Local module path follows the game-platform-poc repository name.
-option go_package = "game-platform-poc/protocol/gen/addonv1";
+option go_package = "github.com/kagom-project/addons-sdk/gen/addonv1";
 
 // Core is the gRPC client; the addon is the gRPC server.
 service AddonRuntime {

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"unicode/utf8"
 
-	"game-platform-poc/protocol/combatconfig"
+	"github.com/kagom-project/addons-sdk/combatconfig"
 )
 
 const Profile = "game.action-input.v1"

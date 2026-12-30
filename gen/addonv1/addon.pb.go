@@ -1543,7 +1543,7 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\bDescribe\x12\x1e.game.addon.v1.DescribeRequest\x1a\x1f.game.addon.v1.DescribeResponse\x12Z\n" +
 	"\rExecuteAction\x12#.game.addon.v1.ExecuteActionRequest\x1a$.game.addon.v1.ExecuteActionResponse2O\n" +
 	"\tCoreQuery\x12B\n" +
-	"\x05Query\x12\x1b.game.addon.v1.QueryRequest\x1a\x1c.game.addon.v1.QueryResponseB(Z&game-platform-poc/protocol/gen/addonv1b\x06proto3"
+	"\x05Query\x12\x1b.game.addon.v1.QueryRequest\x1a\x1c.game.addon.v1.QueryResponseB1Z/github.com/kagom-project/addons-sdk/gen/addonv1b\x06proto3"
 
 var (
 	file_addon_v1_addon_proto_rawDescOnce sync.Once

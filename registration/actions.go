@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"regexp"
 
-	"game-platform-poc/protocol/actioninput"
-	pb "game-platform-poc/protocol/gen/addonv1"
+	"github.com/kagom-project/addons-sdk/actioninput"
+	pb "github.com/kagom-project/addons-sdk/gen/addonv1"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -1,6 +1,6 @@
 package combatconfig
 
-import "game-platform-poc/protocol/addonsettings"
+import "github.com/kagom-project/addons-sdk/addonsettings"
 
 // The addon owns the portable editable attack parameters; the game chooses
 // actor/stat bindings and may narrow these bounds.

@@ -1,4 +1,4 @@
-module game-platform-poc/protocol
+module github.com/kagom-project/addons-sdk
 
 go 1.26.0
 
