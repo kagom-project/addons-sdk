@@ -1,3 +1,5 @@
+<img src="brand/icon.png" alt="Kagom Addons SDK" width="144" align="right" />
+
 # Kagom Addons SDK
 
 [日本語](README.ja.md) · [Agent guide](AGENTS.md)
