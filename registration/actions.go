@@ -38,6 +38,7 @@ type Binding struct {
 	CollectionMoves    map[CollectionRoute]bool
 	CollectionCreates  map[CollectionRef]bool
 	CollectionConsumes map[CollectionRef]bool
+	CollectionUpdates  map[CollectionRef]bool
 }
 
 // CollectionRef and CollectionRoute are exact, resolved scope keys.
@@ -49,6 +50,7 @@ func (b Binding) CanMoveCollection(from, to CollectionRef) bool {
 	return b.CollectionMoves[CollectionRoute{from, to}]
 }
 func (b Binding) CanCreateCollection(ref CollectionRef) bool  { return b.CollectionCreates[ref] }
+func (b Binding) CanUpdateCollection(ref CollectionRef) bool  { return b.CollectionUpdates[ref] }
 func (b Binding) CanConsumeCollection(ref CollectionRef) bool { return b.CollectionConsumes[ref] }
 func key(actor, stat string) string                           { return actor + "\x00" + stat }
 func (b Binding) CanRead(actor, stat string) bool             { return b.Read[key(actor, stat)] }
@@ -105,7 +107,7 @@ func Compile(addon string, ids, requested []string, defs []*pb.ActionDefinition)
 		if len(d.StatSlots) > 0 && (!required["stats.read"] || !required["stats.adjust"]) {
 			return nil, invalid()
 		}
-		if required["collections.read"] != (len(d.CollectionSlots) > 0) || required["collections.move"] != (len(d.CollectionMoveScope) > 0) || required["collections.create"] != (len(d.CollectionCreateScope) > 0) || required["collections.consume"] != (len(d.CollectionConsumeScope) > 0) {
+		if required["collections.read"] != (len(d.CollectionSlots) > 0) || required["collections.move"] != (len(d.CollectionMoveScope) > 0) || required["collections.create"] != (len(d.CollectionCreateScope) > 0) || required["collections.consume"] != (len(d.CollectionConsumeScope) > 0) || required["collections.update"] != (len(d.CollectionUpdateScope) > 0) {
 			return nil, invalid()
 		}
 		schema, err := actioninput.Compile(d.SchemaProfile, d.InputSchemaJson)
@@ -113,7 +115,7 @@ func Compile(addon string, ids, requested []string, defs []*pb.ActionDefinition)
 			return nil, err
 		}
 		bindings, slots := map[string]bool{}, map[string]bool{}
-		if len(d.ActorBindings) == 0 || len(d.ActorBindings) > 16 || (len(d.StatSlots) == 0 && len(d.CollectionSlots) == 0) || len(d.StatSlots) > 16 || len(d.CollectionSlots) > 16 || len(d.ReadScope) > 64 || len(d.MutationScope) > 64 || len(d.CollectionReadScope) > 64 || len(d.CollectionMoveScope) > 64 || len(d.CollectionCreateScope) > 64 || len(d.CollectionConsumeScope) > 64 {
+		if len(d.ActorBindings) == 0 || len(d.ActorBindings) > 16 || (len(d.StatSlots) == 0 && len(d.CollectionSlots) == 0) || len(d.StatSlots) > 16 || len(d.CollectionSlots) > 16 || len(d.ReadScope) > 64 || len(d.MutationScope) > 64 || len(d.CollectionReadScope) > 64 || len(d.CollectionMoveScope) > 64 || len(d.CollectionCreateScope) > 64 || len(d.CollectionConsumeScope) > 64 || len(d.CollectionUpdateScope) > 64 {
 			return nil, invalid()
 		}
 		for _, b := range d.ActorBindings {
@@ -195,7 +197,7 @@ func Compile(addon string, ids, requested []string, defs []*pb.ActionDefinition)
 			}
 			routes[route] = true
 		}
-		for _, scopes := range [][]*pb.CollectionReadScope{d.CollectionCreateScope, d.CollectionConsumeScope} {
+		for _, scopes := range [][]*pb.CollectionReadScope{d.CollectionCreateScope, d.CollectionConsumeScope, d.CollectionUpdateScope} {
 			seen := map[CollectionRef]bool{}
 			for _, scope := range scopes {
 				if scope == nil {
@@ -229,7 +231,7 @@ func (a *Action) BindCollections(source string, parameters []byte, stats, collec
 	if json.Unmarshal(normal, &input) != nil {
 		return Binding{}, invalid()
 	}
-	b := Binding{Actors: map[string]string{}, Stats: map[string]string{}, Read: map[string]bool{}, Mutation: map[string]bool{}, Parameters: normal, Collections: map[string]string{}, CollectionRead: map[CollectionRef]bool{}, CollectionMoves: map[CollectionRoute]bool{}, CollectionCreates: map[CollectionRef]bool{}, CollectionConsumes: map[CollectionRef]bool{}}
+	b := Binding{Actors: map[string]string{}, Stats: map[string]string{}, Read: map[string]bool{}, Mutation: map[string]bool{}, Parameters: normal, Collections: map[string]string{}, CollectionRead: map[CollectionRef]bool{}, CollectionMoves: map[CollectionRoute]bool{}, CollectionCreates: map[CollectionRef]bool{}, CollectionConsumes: map[CollectionRef]bool{}, CollectionUpdates: map[CollectionRef]bool{}}
 	for _, def := range a.definition.ActorBindings {
 		id := source
 		if def.From == pb.ActorBindingDefinition_INPUT_FIELD {
@@ -278,6 +280,9 @@ func (a *Action) BindCollections(source string, parameters []byte, stats, collec
 	}
 	for _, scope := range a.definition.CollectionCreateScope {
 		b.CollectionCreates[CollectionRef{b.Actors[scope.ActorBinding], b.Collections[scope.CollectionSlot]}] = true
+	}
+	for _, scope := range a.definition.CollectionUpdateScope {
+		b.CollectionUpdates[CollectionRef{b.Actors[scope.ActorBinding], b.Collections[scope.CollectionSlot]}] = true
 	}
 	for _, scope := range a.definition.CollectionConsumeScope {
 		b.CollectionConsumes[CollectionRef{b.Actors[scope.ActorBinding], b.Collections[scope.CollectionSlot]}] = true

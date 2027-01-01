@@ -60,6 +60,7 @@ message ActionDefinition {
   repeated CollectionMoveScope collection_move_scope = 14;
   repeated CollectionReadScope collection_create_scope = 15;
   repeated CollectionReadScope collection_consume_scope = 16;
+  repeated CollectionReadScope collection_update_scope = 17;
 }
 
 message StatValue {
@@ -110,7 +111,8 @@ message QueryResponse {
 
 // Return only a scoped collection, including its version even when empty.
 message ItemStack { string item_type = 1; int64 quantity = 2; int64 max_quantity = 3; }
-message ItemInstance { string instance_id = 1; string item_type = 2; }
+message InstanceAttribute { string attribute_id = 1; int64 value = 2; }
+message ItemInstance { string instance_id = 1; string item_type = 2; repeated InstanceAttribute attributes = 3; }
 message CollectionSnapshot {
   string actor_id = 1;
   string collection_id = 2;
@@ -133,6 +135,7 @@ message MoveItem {
 message ItemTypeDescriptor { string item_type = 1; bool unique = 2; int64 max_quantity = 3; }
 // No instance ID in creation: Core allocates unique IDs at commit time.
 message CreateItem { CollectionRef target = 1; string item_type = 2; int64 quantity = 3; }
+message AdjustInstanceAttribute { CollectionRef target = 1; string instance_id = 2; string attribute_id = 3; sint64 delta = 4; }
 message ConsumeItem {
   CollectionRef source = 1;
   oneof item { string item_type = 2; string instance_id = 3; }
@@ -150,6 +153,7 @@ message Mutation {
     MoveItem move_item = 2;
     CreateItem create_item = 3;
     ConsumeItem consume_item = 4;
+    AdjustInstanceAttribute adjust_instance_attribute = 5;
   }
 }
 

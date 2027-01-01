@@ -606,6 +606,7 @@ type ActionDefinition struct {
 	CollectionMoveScope    []*CollectionMoveScope      `protobuf:"bytes,14,rep,name=collection_move_scope,json=collectionMoveScope,proto3" json:"collection_move_scope,omitempty"`
 	CollectionCreateScope  []*CollectionReadScope      `protobuf:"bytes,15,rep,name=collection_create_scope,json=collectionCreateScope,proto3" json:"collection_create_scope,omitempty"`
 	CollectionConsumeScope []*CollectionReadScope      `protobuf:"bytes,16,rep,name=collection_consume_scope,json=collectionConsumeScope,proto3" json:"collection_consume_scope,omitempty"`
+	CollectionUpdateScope  []*CollectionReadScope      `protobuf:"bytes,17,rep,name=collection_update_scope,json=collectionUpdateScope,proto3" json:"collection_update_scope,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -748,6 +749,13 @@ func (x *ActionDefinition) GetCollectionCreateScope() []*CollectionReadScope {
 func (x *ActionDefinition) GetCollectionConsumeScope() []*CollectionReadScope {
 	if x != nil {
 		return x.CollectionConsumeScope
+	}
+	return nil
+}
+
+func (x *ActionDefinition) GetCollectionUpdateScope() []*CollectionReadScope {
+	if x != nil {
+		return x.CollectionUpdateScope
 	}
 	return nil
 }
@@ -1407,17 +1415,70 @@ func (x *ItemStack) GetMaxQuantity() int64 {
 	return 0
 }
 
+type InstanceAttribute struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AttributeId   string                 `protobuf:"bytes,1,opt,name=attribute_id,json=attributeId,proto3" json:"attribute_id,omitempty"`
+	Value         int64                  `protobuf:"varint,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InstanceAttribute) Reset() {
+	*x = InstanceAttribute{}
+	mi := &file_addon_v1_addon_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstanceAttribute) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstanceAttribute) ProtoMessage() {}
+
+func (x *InstanceAttribute) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstanceAttribute.ProtoReflect.Descriptor instead.
+func (*InstanceAttribute) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *InstanceAttribute) GetAttributeId() string {
+	if x != nil {
+		return x.AttributeId
+	}
+	return ""
+}
+
+func (x *InstanceAttribute) GetValue() int64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
 type ItemInstance struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	InstanceId    string                 `protobuf:"bytes,1,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	ItemType      string                 `protobuf:"bytes,2,opt,name=item_type,json=itemType,proto3" json:"item_type,omitempty"`
+	Attributes    []*InstanceAttribute   `protobuf:"bytes,3,rep,name=attributes,proto3" json:"attributes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ItemInstance) Reset() {
 	*x = ItemInstance{}
-	mi := &file_addon_v1_addon_proto_msgTypes[20]
+	mi := &file_addon_v1_addon_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1429,7 +1490,7 @@ func (x *ItemInstance) String() string {
 func (*ItemInstance) ProtoMessage() {}
 
 func (x *ItemInstance) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[20]
+	mi := &file_addon_v1_addon_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1442,7 +1503,7 @@ func (x *ItemInstance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemInstance.ProtoReflect.Descriptor instead.
 func (*ItemInstance) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{20}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ItemInstance) GetInstanceId() string {
@@ -1457,6 +1518,13 @@ func (x *ItemInstance) GetItemType() string {
 		return x.ItemType
 	}
 	return ""
+}
+
+func (x *ItemInstance) GetAttributes() []*InstanceAttribute {
+	if x != nil {
+		return x.Attributes
+	}
+	return nil
 }
 
 type CollectionSnapshot struct {
@@ -1474,7 +1542,7 @@ type CollectionSnapshot struct {
 
 func (x *CollectionSnapshot) Reset() {
 	*x = CollectionSnapshot{}
-	mi := &file_addon_v1_addon_proto_msgTypes[21]
+	mi := &file_addon_v1_addon_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1554,7 @@ func (x *CollectionSnapshot) String() string {
 func (*CollectionSnapshot) ProtoMessage() {}
 
 func (x *CollectionSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[21]
+	mi := &file_addon_v1_addon_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1499,7 +1567,7 @@ func (x *CollectionSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollectionSnapshot.ProtoReflect.Descriptor instead.
 func (*CollectionSnapshot) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{21}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CollectionSnapshot) GetActorId() string {
@@ -1561,7 +1629,7 @@ type CollectionRef struct {
 
 func (x *CollectionRef) Reset() {
 	*x = CollectionRef{}
-	mi := &file_addon_v1_addon_proto_msgTypes[22]
+	mi := &file_addon_v1_addon_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1573,7 +1641,7 @@ func (x *CollectionRef) String() string {
 func (*CollectionRef) ProtoMessage() {}
 
 func (x *CollectionRef) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[22]
+	mi := &file_addon_v1_addon_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1586,7 +1654,7 @@ func (x *CollectionRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollectionRef.ProtoReflect.Descriptor instead.
 func (*CollectionRef) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{22}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CollectionRef) GetActorId() string {
@@ -1619,7 +1687,7 @@ type MoveItem struct {
 
 func (x *MoveItem) Reset() {
 	*x = MoveItem{}
-	mi := &file_addon_v1_addon_proto_msgTypes[23]
+	mi := &file_addon_v1_addon_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1631,7 +1699,7 @@ func (x *MoveItem) String() string {
 func (*MoveItem) ProtoMessage() {}
 
 func (x *MoveItem) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[23]
+	mi := &file_addon_v1_addon_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1644,7 +1712,7 @@ func (x *MoveItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveItem.ProtoReflect.Descriptor instead.
 func (*MoveItem) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{23}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MoveItem) GetSource() *CollectionRef {
@@ -1720,7 +1788,7 @@ type ItemTypeDescriptor struct {
 
 func (x *ItemTypeDescriptor) Reset() {
 	*x = ItemTypeDescriptor{}
-	mi := &file_addon_v1_addon_proto_msgTypes[24]
+	mi := &file_addon_v1_addon_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1732,7 +1800,7 @@ func (x *ItemTypeDescriptor) String() string {
 func (*ItemTypeDescriptor) ProtoMessage() {}
 
 func (x *ItemTypeDescriptor) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[24]
+	mi := &file_addon_v1_addon_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1745,7 +1813,7 @@ func (x *ItemTypeDescriptor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemTypeDescriptor.ProtoReflect.Descriptor instead.
 func (*ItemTypeDescriptor) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{24}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ItemTypeDescriptor) GetItemType() string {
@@ -1781,7 +1849,7 @@ type CreateItem struct {
 
 func (x *CreateItem) Reset() {
 	*x = CreateItem{}
-	mi := &file_addon_v1_addon_proto_msgTypes[25]
+	mi := &file_addon_v1_addon_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1793,7 +1861,7 @@ func (x *CreateItem) String() string {
 func (*CreateItem) ProtoMessage() {}
 
 func (x *CreateItem) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[25]
+	mi := &file_addon_v1_addon_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1806,7 +1874,7 @@ func (x *CreateItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateItem.ProtoReflect.Descriptor instead.
 func (*CreateItem) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{25}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateItem) GetTarget() *CollectionRef {
@@ -1830,6 +1898,74 @@ func (x *CreateItem) GetQuantity() int64 {
 	return 0
 }
 
+type AdjustInstanceAttribute struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *CollectionRef         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	InstanceId    string                 `protobuf:"bytes,2,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	AttributeId   string                 `protobuf:"bytes,3,opt,name=attribute_id,json=attributeId,proto3" json:"attribute_id,omitempty"`
+	Delta         int64                  `protobuf:"zigzag64,4,opt,name=delta,proto3" json:"delta,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdjustInstanceAttribute) Reset() {
+	*x = AdjustInstanceAttribute{}
+	mi := &file_addon_v1_addon_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdjustInstanceAttribute) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdjustInstanceAttribute) ProtoMessage() {}
+
+func (x *AdjustInstanceAttribute) ProtoReflect() protoreflect.Message {
+	mi := &file_addon_v1_addon_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AdjustInstanceAttribute.ProtoReflect.Descriptor instead.
+func (*AdjustInstanceAttribute) Descriptor() ([]byte, []int) {
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *AdjustInstanceAttribute) GetTarget() *CollectionRef {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *AdjustInstanceAttribute) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+func (x *AdjustInstanceAttribute) GetAttributeId() string {
+	if x != nil {
+		return x.AttributeId
+	}
+	return ""
+}
+
+func (x *AdjustInstanceAttribute) GetDelta() int64 {
+	if x != nil {
+		return x.Delta
+	}
+	return 0
+}
+
 type ConsumeItem struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Source *CollectionRef         `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
@@ -1845,7 +1981,7 @@ type ConsumeItem struct {
 
 func (x *ConsumeItem) Reset() {
 	*x = ConsumeItem{}
-	mi := &file_addon_v1_addon_proto_msgTypes[26]
+	mi := &file_addon_v1_addon_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1857,7 +1993,7 @@ func (x *ConsumeItem) String() string {
 func (*ConsumeItem) ProtoMessage() {}
 
 func (x *ConsumeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[26]
+	mi := &file_addon_v1_addon_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1870,7 +2006,7 @@ func (x *ConsumeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeItem.ProtoReflect.Descriptor instead.
 func (*ConsumeItem) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{26}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ConsumeItem) GetSource() *CollectionRef {
@@ -1939,7 +2075,7 @@ type AdjustStat struct {
 
 func (x *AdjustStat) Reset() {
 	*x = AdjustStat{}
-	mi := &file_addon_v1_addon_proto_msgTypes[27]
+	mi := &file_addon_v1_addon_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1951,7 +2087,7 @@ func (x *AdjustStat) String() string {
 func (*AdjustStat) ProtoMessage() {}
 
 func (x *AdjustStat) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[27]
+	mi := &file_addon_v1_addon_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1964,7 +2100,7 @@ func (x *AdjustStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustStat.ProtoReflect.Descriptor instead.
 func (*AdjustStat) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{27}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AdjustStat) GetActorId() string {
@@ -1996,6 +2132,7 @@ type Mutation struct {
 	//	*Mutation_MoveItem
 	//	*Mutation_CreateItem
 	//	*Mutation_ConsumeItem
+	//	*Mutation_AdjustInstanceAttribute
 	Operation     isMutation_Operation `protobuf_oneof:"operation"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2003,7 +2140,7 @@ type Mutation struct {
 
 func (x *Mutation) Reset() {
 	*x = Mutation{}
-	mi := &file_addon_v1_addon_proto_msgTypes[28]
+	mi := &file_addon_v1_addon_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2015,7 +2152,7 @@ func (x *Mutation) String() string {
 func (*Mutation) ProtoMessage() {}
 
 func (x *Mutation) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[28]
+	mi := &file_addon_v1_addon_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2028,7 +2165,7 @@ func (x *Mutation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Mutation.ProtoReflect.Descriptor instead.
 func (*Mutation) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{28}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *Mutation) GetOperation() isMutation_Operation {
@@ -2074,6 +2211,15 @@ func (x *Mutation) GetConsumeItem() *ConsumeItem {
 	return nil
 }
 
+func (x *Mutation) GetAdjustInstanceAttribute() *AdjustInstanceAttribute {
+	if x != nil {
+		if x, ok := x.Operation.(*Mutation_AdjustInstanceAttribute); ok {
+			return x.AdjustInstanceAttribute
+		}
+	}
+	return nil
+}
+
 type isMutation_Operation interface {
 	isMutation_Operation()
 }
@@ -2094,6 +2240,10 @@ type Mutation_ConsumeItem struct {
 	ConsumeItem *ConsumeItem `protobuf:"bytes,4,opt,name=consume_item,json=consumeItem,proto3,oneof"`
 }
 
+type Mutation_AdjustInstanceAttribute struct {
+	AdjustInstanceAttribute *AdjustInstanceAttribute `protobuf:"bytes,5,opt,name=adjust_instance_attribute,json=adjustInstanceAttribute,proto3,oneof"`
+}
+
 func (*Mutation_AdjustStat) isMutation_Operation() {}
 
 func (*Mutation_MoveItem) isMutation_Operation() {}
@@ -2101,6 +2251,8 @@ func (*Mutation_MoveItem) isMutation_Operation() {}
 func (*Mutation_CreateItem) isMutation_Operation() {}
 
 func (*Mutation_ConsumeItem) isMutation_Operation() {}
+
+func (*Mutation_AdjustInstanceAttribute) isMutation_Operation() {}
 
 type EventIntent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2112,7 +2264,7 @@ type EventIntent struct {
 
 func (x *EventIntent) Reset() {
 	*x = EventIntent{}
-	mi := &file_addon_v1_addon_proto_msgTypes[29]
+	mi := &file_addon_v1_addon_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2124,7 +2276,7 @@ func (x *EventIntent) String() string {
 func (*EventIntent) ProtoMessage() {}
 
 func (x *EventIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[29]
+	mi := &file_addon_v1_addon_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2137,7 +2289,7 @@ func (x *EventIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventIntent.ProtoReflect.Descriptor instead.
 func (*EventIntent) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{29}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *EventIntent) GetType() string {
@@ -2165,7 +2317,7 @@ type EffectPlan struct {
 
 func (x *EffectPlan) Reset() {
 	*x = EffectPlan{}
-	mi := &file_addon_v1_addon_proto_msgTypes[30]
+	mi := &file_addon_v1_addon_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2177,7 +2329,7 @@ func (x *EffectPlan) String() string {
 func (*EffectPlan) ProtoMessage() {}
 
 func (x *EffectPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[30]
+	mi := &file_addon_v1_addon_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2190,7 +2342,7 @@ func (x *EffectPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectPlan.ProtoReflect.Descriptor instead.
 func (*EffectPlan) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{30}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *EffectPlan) GetMutations() []*Mutation {
@@ -2223,7 +2375,7 @@ type ActionRejection struct {
 
 func (x *ActionRejection) Reset() {
 	*x = ActionRejection{}
-	mi := &file_addon_v1_addon_proto_msgTypes[31]
+	mi := &file_addon_v1_addon_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2235,7 +2387,7 @@ func (x *ActionRejection) String() string {
 func (*ActionRejection) ProtoMessage() {}
 
 func (x *ActionRejection) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[31]
+	mi := &file_addon_v1_addon_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2248,7 +2400,7 @@ func (x *ActionRejection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionRejection.ProtoReflect.Descriptor instead.
 func (*ActionRejection) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{31}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ActionRejection) GetReasonCode() string {
@@ -2271,7 +2423,7 @@ type ExecuteActionResponse struct {
 
 func (x *ExecuteActionResponse) Reset() {
 	*x = ExecuteActionResponse{}
-	mi := &file_addon_v1_addon_proto_msgTypes[32]
+	mi := &file_addon_v1_addon_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2283,7 +2435,7 @@ func (x *ExecuteActionResponse) String() string {
 func (*ExecuteActionResponse) ProtoMessage() {}
 
 func (x *ExecuteActionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_addon_v1_addon_proto_msgTypes[32]
+	mi := &file_addon_v1_addon_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2296,7 +2448,7 @@ func (x *ExecuteActionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteActionResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteActionResponse) Descriptor() ([]byte, []int) {
-	return file_addon_v1_addon_proto_rawDescGZIP(), []int{32}
+	return file_addon_v1_addon_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ExecuteActionResponse) GetResult() isExecuteActionResponse_Result {
@@ -2383,7 +2535,7 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\x14source_actor_binding\x18\x01 \x01(\tR\x12sourceActorBinding\x124\n" +
 	"\x16source_collection_slot\x18\x02 \x01(\tR\x14sourceCollectionSlot\x120\n" +
 	"\x14target_actor_binding\x18\x03 \x01(\tR\x12targetActorBinding\x124\n" +
-	"\x16target_collection_slot\x18\x04 \x01(\tR\x14targetCollectionSlot\"\x80\b\n" +
+	"\x16target_collection_slot\x18\x04 \x01(\tR\x14targetCollectionSlot\"\xdc\b\n" +
 	"\x10ActionDefinition\x12\x1b\n" +
 	"\taction_id\x18\x01 \x01(\tR\bactionId\x12)\n" +
 	"\x10allowed_triggers\x18\x02 \x03(\tR\x0fallowedTriggers\x123\n" +
@@ -2403,7 +2555,8 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\x15collection_read_scope\x18\r \x03(\v2\".game.addon.v1.CollectionReadScopeR\x13collectionReadScope\x12V\n" +
 	"\x15collection_move_scope\x18\x0e \x03(\v2\".game.addon.v1.CollectionMoveScopeR\x13collectionMoveScope\x12Z\n" +
 	"\x17collection_create_scope\x18\x0f \x03(\v2\".game.addon.v1.CollectionReadScopeR\x15collectionCreateScope\x12\\\n" +
-	"\x18collection_consume_scope\x18\x10 \x03(\v2\".game.addon.v1.CollectionReadScopeR\x16collectionConsumeScope\":\n" +
+	"\x18collection_consume_scope\x18\x10 \x03(\v2\".game.addon.v1.CollectionReadScopeR\x16collectionConsumeScope\x12Z\n" +
+	"\x17collection_update_scope\x18\x11 \x03(\v2\".game.addon.v1.CollectionReadScopeR\x15collectionUpdateScope\":\n" +
 	"\tStatValue\x12\x17\n" +
 	"\astat_id\x18\x01 \x01(\tR\x06statId\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value\"t\n" +
@@ -2452,10 +2605,16 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\titem_type\x18\x01 \x01(\tR\bitemType\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x03R\bquantity\x12!\n" +
 	"\fmax_quantity\x18\x03 \x01(\x03R\vmaxQuantity\"L\n" +
+	"\x11InstanceAttribute\x12!\n" +
+	"\fattribute_id\x18\x01 \x01(\tR\vattributeId\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value\"\x8e\x01\n" +
 	"\fItemInstance\x12\x1f\n" +
 	"\vinstance_id\x18\x01 \x01(\tR\n" +
 	"instanceId\x12\x1b\n" +
-	"\titem_type\x18\x02 \x01(\tR\bitemType\"\xcd\x02\n" +
+	"\titem_type\x18\x02 \x01(\tR\bitemType\x12@\n" +
+	"\n" +
+	"attributes\x18\x03 \x03(\v2 .game.addon.v1.InstanceAttributeR\n" +
+	"attributes\"\xcd\x02\n" +
 	"\x12CollectionSnapshot\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12#\n" +
 	"\rcollection_id\x18\x02 \x01(\tR\fcollectionId\x12\x18\n" +
@@ -2485,6 +2644,12 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\x06target\x18\x01 \x01(\v2\x1c.game.addon.v1.CollectionRefR\x06target\x12\x1b\n" +
 	"\titem_type\x18\x02 \x01(\tR\bitemType\x12\x1a\n" +
 	"\bquantity\x18\x03 \x01(\x03R\bquantity\"\xa9\x01\n" +
+	"\x17AdjustInstanceAttribute\x124\n" +
+	"\x06target\x18\x01 \x01(\v2\x1c.game.addon.v1.CollectionRefR\x06target\x12\x1f\n" +
+	"\vinstance_id\x18\x02 \x01(\tR\n" +
+	"instanceId\x12!\n" +
+	"\fattribute_id\x18\x03 \x01(\tR\vattributeId\x12\x14\n" +
+	"\x05delta\x18\x04 \x01(\x12R\x05delta\"\xa9\x01\n" +
 	"\vConsumeItem\x124\n" +
 	"\x06source\x18\x01 \x01(\v2\x1c.game.addon.v1.CollectionRefR\x06source\x12\x1d\n" +
 	"\titem_type\x18\x02 \x01(\tH\x00R\bitemType\x12!\n" +
@@ -2496,14 +2661,15 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"AdjustStat\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12\x17\n" +
 	"\astat_id\x18\x02 \x01(\tR\x06statId\x12\x14\n" +
-	"\x05delta\x18\x03 \x01(\x12R\x05delta\"\x8c\x02\n" +
+	"\x05delta\x18\x03 \x01(\x12R\x05delta\"\xf2\x02\n" +
 	"\bMutation\x12<\n" +
 	"\vadjust_stat\x18\x01 \x01(\v2\x19.game.addon.v1.AdjustStatH\x00R\n" +
 	"adjustStat\x126\n" +
 	"\tmove_item\x18\x02 \x01(\v2\x17.game.addon.v1.MoveItemH\x00R\bmoveItem\x12<\n" +
 	"\vcreate_item\x18\x03 \x01(\v2\x19.game.addon.v1.CreateItemH\x00R\n" +
 	"createItem\x12?\n" +
-	"\fconsume_item\x18\x04 \x01(\v2\x1a.game.addon.v1.ConsumeItemH\x00R\vconsumeItemB\v\n" +
+	"\fconsume_item\x18\x04 \x01(\v2\x1a.game.addon.v1.ConsumeItemH\x00R\vconsumeItem\x12d\n" +
+	"\x19adjust_instance_attribute\x18\x05 \x01(\v2&.game.addon.v1.AdjustInstanceAttributeH\x00R\x17adjustInstanceAttributeB\v\n" +
 	"\toperation\"D\n" +
 	"\vEventIntent\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12!\n" +
@@ -2539,7 +2705,7 @@ func file_addon_v1_addon_proto_rawDescGZIP() []byte {
 }
 
 var file_addon_v1_addon_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_addon_v1_addon_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_addon_v1_addon_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_addon_v1_addon_proto_goTypes = []any{
 	(ActorBindingDefinition_From)(0),  // 0: game.addon.v1.ActorBindingDefinition.From
 	(*DescribeRequest)(nil),           // 1: game.addon.v1.DescribeRequest
@@ -2562,19 +2728,21 @@ var file_addon_v1_addon_proto_goTypes = []any{
 	(*ActorNotFound)(nil),             // 18: game.addon.v1.ActorNotFound
 	(*QueryResponse)(nil),             // 19: game.addon.v1.QueryResponse
 	(*ItemStack)(nil),                 // 20: game.addon.v1.ItemStack
-	(*ItemInstance)(nil),              // 21: game.addon.v1.ItemInstance
-	(*CollectionSnapshot)(nil),        // 22: game.addon.v1.CollectionSnapshot
-	(*CollectionRef)(nil),             // 23: game.addon.v1.CollectionRef
-	(*MoveItem)(nil),                  // 24: game.addon.v1.MoveItem
-	(*ItemTypeDescriptor)(nil),        // 25: game.addon.v1.ItemTypeDescriptor
-	(*CreateItem)(nil),                // 26: game.addon.v1.CreateItem
-	(*ConsumeItem)(nil),               // 27: game.addon.v1.ConsumeItem
-	(*AdjustStat)(nil),                // 28: game.addon.v1.AdjustStat
-	(*Mutation)(nil),                  // 29: game.addon.v1.Mutation
-	(*EventIntent)(nil),               // 30: game.addon.v1.EventIntent
-	(*EffectPlan)(nil),                // 31: game.addon.v1.EffectPlan
-	(*ActionRejection)(nil),           // 32: game.addon.v1.ActionRejection
-	(*ExecuteActionResponse)(nil),     // 33: game.addon.v1.ExecuteActionResponse
+	(*InstanceAttribute)(nil),         // 21: game.addon.v1.InstanceAttribute
+	(*ItemInstance)(nil),              // 22: game.addon.v1.ItemInstance
+	(*CollectionSnapshot)(nil),        // 23: game.addon.v1.CollectionSnapshot
+	(*CollectionRef)(nil),             // 24: game.addon.v1.CollectionRef
+	(*MoveItem)(nil),                  // 25: game.addon.v1.MoveItem
+	(*ItemTypeDescriptor)(nil),        // 26: game.addon.v1.ItemTypeDescriptor
+	(*CreateItem)(nil),                // 27: game.addon.v1.CreateItem
+	(*AdjustInstanceAttribute)(nil),   // 28: game.addon.v1.AdjustInstanceAttribute
+	(*ConsumeItem)(nil),               // 29: game.addon.v1.ConsumeItem
+	(*AdjustStat)(nil),                // 30: game.addon.v1.AdjustStat
+	(*Mutation)(nil),                  // 31: game.addon.v1.Mutation
+	(*EventIntent)(nil),               // 32: game.addon.v1.EventIntent
+	(*EffectPlan)(nil),                // 33: game.addon.v1.EffectPlan
+	(*ActionRejection)(nil),           // 34: game.addon.v1.ActionRejection
+	(*ExecuteActionResponse)(nil),     // 35: game.addon.v1.ExecuteActionResponse
 }
 var file_addon_v1_addon_proto_depIdxs = []int32{
 	10, // 0: game.addon.v1.DescribeResponse.actions:type_name -> game.addon.v1.ActionDefinition
@@ -2588,40 +2756,44 @@ var file_addon_v1_addon_proto_depIdxs = []int32{
 	9,  // 8: game.addon.v1.ActionDefinition.collection_move_scope:type_name -> game.addon.v1.CollectionMoveScope
 	8,  // 9: game.addon.v1.ActionDefinition.collection_create_scope:type_name -> game.addon.v1.CollectionReadScope
 	8,  // 10: game.addon.v1.ActionDefinition.collection_consume_scope:type_name -> game.addon.v1.CollectionReadScope
-	11, // 11: game.addon.v1.ActorSnapshot.stats:type_name -> game.addon.v1.StatValue
-	12, // 12: game.addon.v1.ExecuteActionRequest.actors:type_name -> game.addon.v1.ActorSnapshot
-	14, // 13: game.addon.v1.ExecuteActionRequest.actor_bindings:type_name -> game.addon.v1.ResolvedActorBinding
-	15, // 14: game.addon.v1.ExecuteActionRequest.stat_bindings:type_name -> game.addon.v1.ResolvedStatBinding
-	16, // 15: game.addon.v1.ExecuteActionRequest.collection_bindings:type_name -> game.addon.v1.ResolvedCollectionBinding
-	12, // 16: game.addon.v1.QueryResponse.found:type_name -> game.addon.v1.ActorSnapshot
-	18, // 17: game.addon.v1.QueryResponse.not_found:type_name -> game.addon.v1.ActorNotFound
-	22, // 18: game.addon.v1.QueryResponse.collection:type_name -> game.addon.v1.CollectionSnapshot
-	20, // 19: game.addon.v1.CollectionSnapshot.stacks:type_name -> game.addon.v1.ItemStack
-	21, // 20: game.addon.v1.CollectionSnapshot.instances:type_name -> game.addon.v1.ItemInstance
-	25, // 21: game.addon.v1.CollectionSnapshot.allowed_item_types:type_name -> game.addon.v1.ItemTypeDescriptor
-	23, // 22: game.addon.v1.MoveItem.source:type_name -> game.addon.v1.CollectionRef
-	23, // 23: game.addon.v1.MoveItem.target:type_name -> game.addon.v1.CollectionRef
-	23, // 24: game.addon.v1.CreateItem.target:type_name -> game.addon.v1.CollectionRef
-	23, // 25: game.addon.v1.ConsumeItem.source:type_name -> game.addon.v1.CollectionRef
-	28, // 26: game.addon.v1.Mutation.adjust_stat:type_name -> game.addon.v1.AdjustStat
-	24, // 27: game.addon.v1.Mutation.move_item:type_name -> game.addon.v1.MoveItem
-	26, // 28: game.addon.v1.Mutation.create_item:type_name -> game.addon.v1.CreateItem
-	27, // 29: game.addon.v1.Mutation.consume_item:type_name -> game.addon.v1.ConsumeItem
-	29, // 30: game.addon.v1.EffectPlan.mutations:type_name -> game.addon.v1.Mutation
-	30, // 31: game.addon.v1.EffectPlan.events:type_name -> game.addon.v1.EventIntent
-	31, // 32: game.addon.v1.ExecuteActionResponse.plan:type_name -> game.addon.v1.EffectPlan
-	32, // 33: game.addon.v1.ExecuteActionResponse.rejected:type_name -> game.addon.v1.ActionRejection
-	1,  // 34: game.addon.v1.AddonRuntime.Describe:input_type -> game.addon.v1.DescribeRequest
-	13, // 35: game.addon.v1.AddonRuntime.ExecuteAction:input_type -> game.addon.v1.ExecuteActionRequest
-	17, // 36: game.addon.v1.CoreQuery.Query:input_type -> game.addon.v1.QueryRequest
-	2,  // 37: game.addon.v1.AddonRuntime.Describe:output_type -> game.addon.v1.DescribeResponse
-	33, // 38: game.addon.v1.AddonRuntime.ExecuteAction:output_type -> game.addon.v1.ExecuteActionResponse
-	19, // 39: game.addon.v1.CoreQuery.Query:output_type -> game.addon.v1.QueryResponse
-	37, // [37:40] is the sub-list for method output_type
-	34, // [34:37] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	8,  // 11: game.addon.v1.ActionDefinition.collection_update_scope:type_name -> game.addon.v1.CollectionReadScope
+	11, // 12: game.addon.v1.ActorSnapshot.stats:type_name -> game.addon.v1.StatValue
+	12, // 13: game.addon.v1.ExecuteActionRequest.actors:type_name -> game.addon.v1.ActorSnapshot
+	14, // 14: game.addon.v1.ExecuteActionRequest.actor_bindings:type_name -> game.addon.v1.ResolvedActorBinding
+	15, // 15: game.addon.v1.ExecuteActionRequest.stat_bindings:type_name -> game.addon.v1.ResolvedStatBinding
+	16, // 16: game.addon.v1.ExecuteActionRequest.collection_bindings:type_name -> game.addon.v1.ResolvedCollectionBinding
+	12, // 17: game.addon.v1.QueryResponse.found:type_name -> game.addon.v1.ActorSnapshot
+	18, // 18: game.addon.v1.QueryResponse.not_found:type_name -> game.addon.v1.ActorNotFound
+	23, // 19: game.addon.v1.QueryResponse.collection:type_name -> game.addon.v1.CollectionSnapshot
+	21, // 20: game.addon.v1.ItemInstance.attributes:type_name -> game.addon.v1.InstanceAttribute
+	20, // 21: game.addon.v1.CollectionSnapshot.stacks:type_name -> game.addon.v1.ItemStack
+	22, // 22: game.addon.v1.CollectionSnapshot.instances:type_name -> game.addon.v1.ItemInstance
+	26, // 23: game.addon.v1.CollectionSnapshot.allowed_item_types:type_name -> game.addon.v1.ItemTypeDescriptor
+	24, // 24: game.addon.v1.MoveItem.source:type_name -> game.addon.v1.CollectionRef
+	24, // 25: game.addon.v1.MoveItem.target:type_name -> game.addon.v1.CollectionRef
+	24, // 26: game.addon.v1.CreateItem.target:type_name -> game.addon.v1.CollectionRef
+	24, // 27: game.addon.v1.AdjustInstanceAttribute.target:type_name -> game.addon.v1.CollectionRef
+	24, // 28: game.addon.v1.ConsumeItem.source:type_name -> game.addon.v1.CollectionRef
+	30, // 29: game.addon.v1.Mutation.adjust_stat:type_name -> game.addon.v1.AdjustStat
+	25, // 30: game.addon.v1.Mutation.move_item:type_name -> game.addon.v1.MoveItem
+	27, // 31: game.addon.v1.Mutation.create_item:type_name -> game.addon.v1.CreateItem
+	29, // 32: game.addon.v1.Mutation.consume_item:type_name -> game.addon.v1.ConsumeItem
+	28, // 33: game.addon.v1.Mutation.adjust_instance_attribute:type_name -> game.addon.v1.AdjustInstanceAttribute
+	31, // 34: game.addon.v1.EffectPlan.mutations:type_name -> game.addon.v1.Mutation
+	32, // 35: game.addon.v1.EffectPlan.events:type_name -> game.addon.v1.EventIntent
+	33, // 36: game.addon.v1.ExecuteActionResponse.plan:type_name -> game.addon.v1.EffectPlan
+	34, // 37: game.addon.v1.ExecuteActionResponse.rejected:type_name -> game.addon.v1.ActionRejection
+	1,  // 38: game.addon.v1.AddonRuntime.Describe:input_type -> game.addon.v1.DescribeRequest
+	13, // 39: game.addon.v1.AddonRuntime.ExecuteAction:input_type -> game.addon.v1.ExecuteActionRequest
+	17, // 40: game.addon.v1.CoreQuery.Query:input_type -> game.addon.v1.QueryRequest
+	2,  // 41: game.addon.v1.AddonRuntime.Describe:output_type -> game.addon.v1.DescribeResponse
+	35, // 42: game.addon.v1.AddonRuntime.ExecuteAction:output_type -> game.addon.v1.ExecuteActionResponse
+	19, // 43: game.addon.v1.CoreQuery.Query:output_type -> game.addon.v1.QueryResponse
+	41, // [41:44] is the sub-list for method output_type
+	38, // [38:41] is the sub-list for method input_type
+	38, // [38:38] is the sub-list for extension type_name
+	38, // [38:38] is the sub-list for extension extendee
+	0,  // [0:38] is the sub-list for field type_name
 }
 
 func init() { file_addon_v1_addon_proto_init() }
@@ -2634,21 +2806,22 @@ func file_addon_v1_addon_proto_init() {
 		(*QueryResponse_NotFound)(nil),
 		(*QueryResponse_Collection)(nil),
 	}
-	file_addon_v1_addon_proto_msgTypes[23].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[24].OneofWrappers = []any{
 		(*MoveItem_ItemType)(nil),
 		(*MoveItem_InstanceId)(nil),
 	}
-	file_addon_v1_addon_proto_msgTypes[26].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[28].OneofWrappers = []any{
 		(*ConsumeItem_ItemType)(nil),
 		(*ConsumeItem_InstanceId)(nil),
 	}
-	file_addon_v1_addon_proto_msgTypes[28].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[30].OneofWrappers = []any{
 		(*Mutation_AdjustStat)(nil),
 		(*Mutation_MoveItem)(nil),
 		(*Mutation_CreateItem)(nil),
 		(*Mutation_ConsumeItem)(nil),
+		(*Mutation_AdjustInstanceAttribute)(nil),
 	}
-	file_addon_v1_addon_proto_msgTypes[32].OneofWrappers = []any{
+	file_addon_v1_addon_proto_msgTypes[34].OneofWrappers = []any{
 		(*ExecuteActionResponse_Plan)(nil),
 		(*ExecuteActionResponse_Rejected)(nil),
 	}
@@ -2658,7 +2831,7 @@ func file_addon_v1_addon_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_addon_v1_addon_proto_rawDesc), len(file_addon_v1_addon_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   33,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
