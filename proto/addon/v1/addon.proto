@@ -107,7 +107,7 @@ message QueryResponse {
 }
 
 // Return only a scoped collection, including its version even when empty.
-message ItemStack { string item_type = 1; int64 quantity = 2; }
+message ItemStack { string item_type = 1; int64 quantity = 2; int64 max_quantity = 3; }
 message ItemInstance { string instance_id = 1; string item_type = 2; }
 message CollectionSnapshot {
   string actor_id = 1;
@@ -115,6 +115,7 @@ message CollectionSnapshot {
   uint64 version = 3;
   repeated ItemStack stacks = 4;
   repeated ItemInstance instances = 5;
+  uint32 max_entries = 6;
 }
 message CollectionRef { string actor_id = 1; string collection_id = 2; }
 message MoveItem {

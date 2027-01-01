@@ -1335,6 +1335,7 @@ type ItemStack struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ItemType      string                 `protobuf:"bytes,1,opt,name=item_type,json=itemType,proto3" json:"item_type,omitempty"`
 	Quantity      int64                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	MaxQuantity   int64                  `protobuf:"varint,3,opt,name=max_quantity,json=maxQuantity,proto3" json:"max_quantity,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1379,6 +1380,13 @@ func (x *ItemStack) GetItemType() string {
 func (x *ItemStack) GetQuantity() int64 {
 	if x != nil {
 		return x.Quantity
+	}
+	return 0
+}
+
+func (x *ItemStack) GetMaxQuantity() int64 {
+	if x != nil {
+		return x.MaxQuantity
 	}
 	return 0
 }
@@ -1442,6 +1450,7 @@ type CollectionSnapshot struct {
 	Version       uint64                 `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
 	Stacks        []*ItemStack           `protobuf:"bytes,4,rep,name=stacks,proto3" json:"stacks,omitempty"`
 	Instances     []*ItemInstance        `protobuf:"bytes,5,rep,name=instances,proto3" json:"instances,omitempty"`
+	MaxEntries    uint32                 `protobuf:"varint,6,opt,name=max_entries,json=maxEntries,proto3" json:"max_entries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1509,6 +1518,13 @@ func (x *CollectionSnapshot) GetInstances() []*ItemInstance {
 		return x.Instances
 	}
 	return nil
+}
+
+func (x *CollectionSnapshot) GetMaxEntries() uint32 {
+	if x != nil {
+		return x.MaxEntries
+	}
+	return 0
 }
 
 type CollectionRef struct {
@@ -2154,20 +2170,23 @@ const file_addon_v1_addon_proto_rawDesc = "" +
 	"\n" +
 	"collection\x18\x03 \x01(\v2!.game.addon.v1.CollectionSnapshotH\x00R\n" +
 	"collectionB\b\n" +
-	"\x06result\"D\n" +
+	"\x06result\"g\n" +
 	"\tItemStack\x12\x1b\n" +
 	"\titem_type\x18\x01 \x01(\tR\bitemType\x12\x1a\n" +
-	"\bquantity\x18\x02 \x01(\x03R\bquantity\"L\n" +
+	"\bquantity\x18\x02 \x01(\x03R\bquantity\x12!\n" +
+	"\fmax_quantity\x18\x03 \x01(\x03R\vmaxQuantity\"L\n" +
 	"\fItemInstance\x12\x1f\n" +
 	"\vinstance_id\x18\x01 \x01(\tR\n" +
 	"instanceId\x12\x1b\n" +
-	"\titem_type\x18\x02 \x01(\tR\bitemType\"\xdb\x01\n" +
+	"\titem_type\x18\x02 \x01(\tR\bitemType\"\xfc\x01\n" +
 	"\x12CollectionSnapshot\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12#\n" +
 	"\rcollection_id\x18\x02 \x01(\tR\fcollectionId\x12\x18\n" +
 	"\aversion\x18\x03 \x01(\x04R\aversion\x120\n" +
 	"\x06stacks\x18\x04 \x03(\v2\x18.game.addon.v1.ItemStackR\x06stacks\x129\n" +
-	"\tinstances\x18\x05 \x03(\v2\x1b.game.addon.v1.ItemInstanceR\tinstances\"O\n" +
+	"\tinstances\x18\x05 \x03(\v2\x1b.game.addon.v1.ItemInstanceR\tinstances\x12\x1f\n" +
+	"\vmax_entries\x18\x06 \x01(\rR\n" +
+	"maxEntries\"O\n" +
 	"\rCollectionRef\x12\x19\n" +
 	"\bactor_id\x18\x01 \x01(\tR\aactorId\x12#\n" +
 	"\rcollection_id\x18\x02 \x01(\tR\fcollectionId\"\xdc\x01\n" +
