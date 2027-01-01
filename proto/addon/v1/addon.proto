@@ -58,6 +58,8 @@ message ActionDefinition {
   repeated CollectionSlotDefinition collection_slots = 12;
   repeated CollectionReadScope collection_read_scope = 13;
   repeated CollectionMoveScope collection_move_scope = 14;
+  repeated CollectionReadScope collection_create_scope = 15;
+  repeated CollectionReadScope collection_consume_scope = 16;
 }
 
 message StatValue {
@@ -116,6 +118,7 @@ message CollectionSnapshot {
   repeated ItemStack stacks = 4;
   repeated ItemInstance instances = 5;
   uint32 max_entries = 6;
+  repeated ItemTypeDescriptor allowed_item_types = 7;
 }
 message CollectionRef { string actor_id = 1; string collection_id = 2; }
 message MoveItem {
@@ -127,6 +130,14 @@ message MoveItem {
   }
   int64 quantity = 5;
 }
+message ItemTypeDescriptor { string item_type = 1; bool unique = 2; int64 max_quantity = 3; }
+// No instance ID in creation: Core allocates unique IDs at commit time.
+message CreateItem { CollectionRef target = 1; string item_type = 2; int64 quantity = 3; }
+message ConsumeItem {
+  CollectionRef source = 1;
+  oneof item { string item_type = 2; string instance_id = 3; }
+  int64 quantity = 4;
+}
 message AdjustStat {
   string actor_id = 1;
   string stat_id = 2;
@@ -137,6 +148,8 @@ message Mutation {
   oneof operation {
     AdjustStat adjust_stat = 1;
     MoveItem move_item = 2;
+    CreateItem create_item = 3;
+    ConsumeItem consume_item = 4;
   }
 }
 
