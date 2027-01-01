@@ -29,3 +29,7 @@ sh scripts/generate.sh
 Protobuf field numbers, service names and existing decimal-string integer encoding are compatibility boundaries. Generation uses protoc 3.21.12, protoc-gen-go v1.36.6 and protoc-gen-go-grpc v1.5.1. Regeneration must be deterministic.
 
 Pre-release development; the public source does not imply a license grant. A project license has not yet been selected.
+
+## Item collections (experimental contract review)
+
+Additive protobuf fields define collection slots, directional collection-read/move scopes, resolved bindings, collection snapshots and MoveItem effects (stack or unique instance). BindCollections requires every slot be resolved by trusted game configuration, and read permission for both route endpoints. The existing Bind method fails closed on collection actions. Existing field numbers and stat-only registrations remain unchanged. collections.read and collections.move must be negotiated separately. The Core runtime/query/commit integration is not implemented by the SDK; no current release can execute these operations yet.
